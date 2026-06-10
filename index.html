@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Richter — Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-light: #60a5fa;
+      --green: #22c55e;
+      --purple: #a855f7;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Hero */
+    header {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem 3rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.4);
+      color: var(--accent-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    h1 span { color: var(--accent-light); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.3rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent-light); color: var(--accent-light); }
+
+    /* Divider */
+    .divider {
+      max-width: 900px;
+      margin: 0 auto;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Projects section */
+    .projects {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover { border-color: #475569; }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.4rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .badge-blue { background: rgba(37,99,235,0.15); color: #93c5fd; border: 1px solid rgba(37,99,235,0.3); }
+    .badge-green { background: rgba(34,197,94,0.12); color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
+    .badge-purple { background: rgba(168,85,247,0.12); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.3); }
+    .badge-gray { background: rgba(100,116,139,0.15); color: #94a3b8; border: 1px solid rgba(100,116,139,0.3); }
+    .badge-orange { background: rgba(249,115,22,0.12); color: #fdba74; border: 1px solid rgba(249,115,22,0.3); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-public { background: rgba(34,197,94,0.12); color: #86efac; border: 1px solid rgba(34,197,94,0.25); }
+    .status-private { background: rgba(168,85,247,0.12); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.25); }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot-green { background: var(--green); }
+    .dot-purple { background: var(--purple); }
+
+    .project-desc {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      max-width: 640px;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .feature-item::before {
+      content: "→";
+      color: var(--accent-light);
+      font-size: 0.8rem;
+    }
+
+    .screenshot {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .private-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Stack pills row */
+    .stack { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--accent-light); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hero-tag">Software Developer</div>
+    <h1>Alex Richter<br><span>builds things that work.</span></h1>
+    <p class="hero-sub">
+      Full-stack developer focused on Python, data-driven applications, and clean user experiences.
+      Currently building portfolio projects — open to new opportunities.
+    </p>
+    <div class="hero-links">
+      <a href="https://github.com/alexrichterworks-ai" class="btn btn-primary" target="_blank">
+        GitHub Profile
+      </a>
+      <a href="mailto:alex.richter.works@gmail.com" class="btn btn-ghost">
+        Contact Me
+      </a>
+    </div>
+  </header>
+
+  <hr class="divider">
+
+  <section class="projects">
+    <p class="section-label">Projects</p>
+
+    <!-- Project 1: Card Portfolio -->
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">Card Portfolio Tracker</div>
+          <div class="badges">
+            <span class="badge badge-blue">Python</span>
+            <span class="badge badge-blue">Flask</span>
+            <span class="badge badge-green">SQLAlchemy</span>
+            <span class="badge badge-orange">REST API</span>
+            <span class="badge badge-gray">Chart.js</span>
+          </div>
+        </div>
+        <span class="status-pill status-public">
+          <span class="dot dot-green"></span> Public
+        </span>
+      </div>
+
+      <p class="project-desc">
+        A multi-user web application for tracking collectible trading card collections across
+        89+ games. Monitors real-time market prices, records trade and sale history, and
+        analyzes transaction outcomes to surface patterns and recommendations.
+      </p>
+
+      <img src="screenshot-collection.png" alt="Card Portfolio — Collection view" class="screenshot">
+
+      <div class="feature-list">
+        <span class="feature-item">Multi-user auth with bcrypt</span>
+        <span class="feature-item">Real-time pricing via TCGApi</span>
+        <span class="feature-item">30-day portfolio value chart</span>
+        <span class="feature-item">Trade outcome analytics</span>
+        <span class="feature-item">Win rate & advisor engine</span>
+        <span class="feature-item">Daily background scheduler</span>
+      </div>
+
+      <div class="project-footer">
+        <a href="https://github.com/alexrichterworks-ai/card-portfolio" class="btn btn-primary" target="_blank">
+          View on GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- Project 2: Cosmic Arena -->
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-title">Cosmic Arena</div>
+          <div class="badges">
+            <span class="badge badge-purple">Python</span>
+            <span class="badge badge-purple">In Development</span>
+          </div>
+        </div>
+        <span class="status-pill status-private">
+          <span class="dot dot-purple"></span> Private
+        </span>
+      </div>
+
+      <p class="project-desc">
+        Currently in development. Source code available upon request for recruiters and interviewers.
+      </p>
+
+      <div class="project-footer">
+        <a href="mailto:alex.richter.works@gmail.com" class="btn btn-ghost">
+          Request Access
+        </a>
+        <span class="private-note">Private repo — contact for a walkthrough</span>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>Built by <a href="https://github.com/alexrichterworks-ai">Alex Richter</a> &nbsp;·&nbsp;
+    <a href="mailto:alex.richter.works@gmail.com">alex.richter.works@gmail.com</a></p>
+  </footer>
+
+</body>
+</html>
