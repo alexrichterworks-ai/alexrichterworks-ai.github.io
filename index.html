@@ -309,8 +309,11 @@
         <div>
           <div class="project-title">Cosmic Arena</div>
           <div class="badges">
-            <span class="badge badge-purple">Python</span>
-            <span class="badge badge-purple">In Development</span>
+            <span class="badge badge-purple">React Native</span>
+            <span class="badge badge-purple">Expo SDK 54</span>
+            <span class="badge badge-purple">Three.js</span>
+            <span class="badge badge-gray">JavaScript</span>
+            <span class="badge badge-gray">iOS / Android / Web</span>
           </div>
         </div>
         <span class="status-pill status-private">
@@ -318,15 +321,80 @@
         </span>
       </div>
 
+      <!-- Stats row -->
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem; margin-bottom:1.25rem;">
+        <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem; text-align:center;">
+          <div style="font-size:1.4rem; font-weight:800; color:#d8b4fe;">35</div>
+          <div style="font-size:0.72rem; color:#64748b; margin-top:0.2rem;">Champions</div>
+        </div>
+        <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem; text-align:center;">
+          <div style="font-size:1.4rem; font-weight:800; color:#d8b4fe;">9</div>
+          <div style="font-size:0.72rem; color:#64748b; margin-top:0.2rem;">Screens</div>
+        </div>
+        <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem; text-align:center;">
+          <div style="font-size:1.4rem; font-weight:800; color:#d8b4fe;">30+</div>
+          <div style="font-size:0.72rem; color:#64748b; margin-top:0.2rem;">Mechanic Types</div>
+        </div>
+        <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem; text-align:center;">
+          <div style="font-size:1.4rem; font-weight:800; color:#d8b4fe;">28,557</div>
+          <div style="font-size:0.72rem; color:#64748b; margin-top:0.2rem;">Lines of Code</div>
+        </div>
+      </div>
+
       <p class="project-desc">
-        Currently in development. Source code available upon request for recruiters and interviewers.
+        A production-ready mobile RPG built entirely from scratch as a solo project. Features a fully
+        deterministic turn-meter combat engine, a real-time 3D battle arena rendered via Three.js in
+        an Expo GL context, multi-portal gacha economy, equipment crafting, PvP and Clan Boss modes,
+        and a complete meta-game loop targeting iOS and Android through a single codebase.
       </p>
 
+      <!-- Architecture -->
+      <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:1rem; margin-bottom:1.25rem;">
+        <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#64748b; margin-bottom:0.75rem;">8-Layer Architecture</div>
+        <div style="display:grid; gap:0.35rem;">
+          <div style="display:flex; gap:0.75rem; font-size:0.82rem;">
+            <span style="color:#a855f7; font-weight:700; min-width:22px;">L0</span>
+            <span style="color:#64748b;">Data</span>
+            <span style="color:#94a3b8; margin-left:auto;">35 champions, drop tables, level curves — pure config, zero logic</span>
+          </div>
+          <div style="display:flex; gap:0.75rem; font-size:0.82rem;">
+            <span style="color:#a855f7; font-weight:700; min-width:22px;">L3</span>
+            <span style="color:#64748b;">Systems</span>
+            <span style="color:#94a3b8; margin-left:auto;">Headless combat engine — zero UI imports, runs server-side</span>
+          </div>
+          <div style="display:flex; gap:0.75rem; font-size:0.82rem;">
+            <span style="color:#a855f7; font-weight:700; min-width:22px;">L6</span>
+            <span style="color:#64748b;">Presentation</span>
+            <span style="color:#94a3b8; margin-left:auto;">Three.js in Expo GL — 35 champion models, procedural VFX</span>
+          </div>
+          <div style="display:flex; gap:0.75rem; font-size:0.82rem;">
+            <span style="color:#a855f7; font-weight:700; min-width:22px;">L8</span>
+            <span style="color:#64748b;">Network</span>
+            <span style="color:#94a3b8; margin-left:auto;">Authoritative backend design — server-side gacha, battle re-simulation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-list">
+        <span class="feature-item">Deterministic turn-meter combat engine</span>
+        <span class="feature-item">Real-time 3D arena via Three.js + Expo GL</span>
+        <span class="feature-item">35 unique champion models + animations</span>
+        <span class="feature-item">30+ skill & mechanic types</span>
+        <span class="feature-item">Headless auto-run battle simulation</span>
+        <span class="feature-item">Multi-portal gacha with pity system</span>
+        <span class="feature-item">9-slot equipment per champion</span>
+        <span class="feature-item">Material farming + armor crafting</span>
+        <span class="feature-item">PvP + Clan Boss modes</span>
+        <span class="feature-item">Apple-compliant disclosed pull rates</span>
+        <span class="feature-item">Daily energy reset + premium economy</span>
+        <span class="feature-item">Solo-built end to end</span>
+      </div>
+
       <div class="project-footer">
-        <a href="mailto:alex.richter.works@gmail.com" class="btn btn-ghost">
+        <a href="mailto:alex.richter.works@gmail.com" class="btn btn-primary" style="background:#7c3aed;">
           Request Access
         </a>
-        <span class="private-note">Private repo — contact for a walkthrough</span>
+        <span class="private-note">Private repo — source code available upon request</span>
       </div>
     </div>
 
